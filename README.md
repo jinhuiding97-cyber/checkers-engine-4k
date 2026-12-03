@@ -10,9 +10,10 @@ built for the make.fun "strongest checkers engine in 4 KB" bounty.
 payload together are the file) and needs only the Python 3 standard
 library.
 
-This build is the 2026-12-02 submission, built from the 2026-12-01
-held best: identical to the first submission except for the node
-budgets described below (king value unchanged at 175).
+This build is the 2026-12-03 version: the evaluation weights were
+re-tuned jointly (Texel/logistic tuning on ~4,000 self-play games)
+and a runaway-man bonus was added. The node budgets are unchanged
+from the previous submission (king value unchanged at 175).
 
 ## How it plays
 
@@ -22,15 +23,15 @@ budgets described below (king value unchanged at 175).
 - Iterative-deepening PVS alpha-beta search under fixed node budgets
   (6.5k / 10k / 24k nodes by game phase, tapered late in very long
   games) — never a clock, so the same position always produces the
-  same move. The endgame budget was raised from 17k to 24k nodes (and
-  the opening/midgame budgets trimmed to match) so the engine searches
-  deep enough to convert drawn endgames into wins.
+  same move. The budgets are unchanged from the previous submission.
 - Transposition table (Zobrist hashing, including the 40-ply quiet and
   400-ply draw counters), killer and history move ordering, and a
   quiescence search that continues while the side to move must capture.
-- Incremental evaluation: material (king = 175), advancement and
-  piece-square tables (center, edges, back-rank guard), king centrality,
-  and a trade bonus that rewards exchanges when ahead.
+- Incremental evaluation with Texel-tuned weights: material
+  (king = 175), advancement and piece-square tables (center, edges,
+  back-rank guard), king centrality, a trade bonus that rewards
+  exchanges when ahead, and a +30 runaway bonus for a man with no
+  enemy pieces in the cone ahead of it.
 
 ## How to run
 
