@@ -10,10 +10,12 @@ built for the make.fun "strongest checkers engine in 4 KB" bounty.
 payload together are the file) and needs only the Python 3 standard
 library.
 
-This build is the 2026-12-03 version: the evaluation weights were
-re-tuned jointly (Texel/logistic tuning on ~4,000 self-play games)
-and a runaway-man bonus was added. The node budgets are unchanged
-from the previous submission (king value unchanged at 175).
+This build is the original 2026-12-01 engine, re-submitted as the
+final entry: the evaluation weights are the original hand-set values
+(no Texel tuning) and there is no runaway-man bonus. It is the
+platform's best-proven version of this engine, scoring Elo 1282 in
+its trial (7 wins / 14 draws / 3 losses). Node budgets are 7500 /
+11500 / 17000 by game phase, and the king value is 175.
 
 ## How it plays
 
@@ -21,17 +23,16 @@ from the previous submission (king value unchanged at 175).
   bit-parallel move generation; captures are forced and multi-jumps are
   generated as single moves, per OpenSpiel English draughts rules.
 - Iterative-deepening PVS alpha-beta search under fixed node budgets
-  (6.5k / 10k / 24k nodes by game phase, tapered late in very long
+  (7500 / 11500 / 17000 nodes by game phase, tapered late in very long
   games) — never a clock, so the same position always produces the
-  same move. The budgets are unchanged from the previous submission.
+  same move.
 - Transposition table (Zobrist hashing, including the 40-ply quiet and
   400-ply draw counters), killer and history move ordering, and a
   quiescence search that continues while the side to move must capture.
-- Incremental evaluation with Texel-tuned weights: material
+- Incremental evaluation with hand-set weights: material
   (king = 175), advancement and piece-square tables (center, edges,
-  back-rank guard), king centrality, a trade bonus that rewards
-  exchanges when ahead, and a +30 runaway bonus for a man with no
-  enemy pieces in the cone ahead of it.
+  back-rank guard), king centrality, and a trade bonus that rewards
+  exchanges when ahead. No Texel tuning and no runaway bonus.
 
 ## How to run
 
